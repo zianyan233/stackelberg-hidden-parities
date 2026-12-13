@@ -8,6 +8,8 @@
 
 [Paper PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean theorem](lean/HiddenParity/Rate.lean) · [Verification log](verification/lean-check.txt) · [Scope audit](AUDIT.md)
 
+**Problem source:** [ICLR 2026 · §5, p. 10](https://proceedings.iclr.cc/paper_files/paper/2026/file/abec40b2dce2284c2376a411de44e8f8-Paper-Conference.pdf#page=10)
+
 ## Result
 
 Take $2m$ followers, $2m$ leader actions, two types and three actions per follower. All payoffs are known. Set $M=\binom{2m}{m}$. For every horizon $T\ge1$ and every randomized action-feedback learner, some fixed, full-support joint type law gives

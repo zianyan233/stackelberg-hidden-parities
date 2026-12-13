@@ -19,5 +19,11 @@
   "sourceVenue": "ICLR 2026",
   "sourceUrl": "https://proceedings.iclr.cc/paper_files/paper/2026/file/abec40b2dce2284c2376a411de44e8f8-Paper-Conference.pdf",
   "doi": "10.5281/zenodo.25140879",
-  "zenodoDoi": "10.5281/zenodo.25140879"
+  "zenodoDoi": "10.5281/zenodo.25140879",
+  "problemSources": [
+    {
+      "label": "ICLR 2026 · §5, p. 10",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/abec40b2dce2284c2376a411de44e8f8-Paper-Conference.pdf#page=10"
+    }
+  ]
 }
