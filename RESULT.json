@@ -1,0 +1,36 @@
+{
+  "status": "SOLVED",
+  "headline": "No uniform polynomial-prefactor square-root regret under action feedback with general correlated follower types.",
+  "target": "Personnat, Lin, Hossain and Parkes, ICLR 2026, Section 5, last paragraph after Corollary 5.1, page 10",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/abec40b2dce2284c2376a411de44e8f8-Paper-Conference.pdf",
+  "source_sha256": "b6d4bbee54183607c55fff8fc6ed64397038401b4102d1e78cb1668207fe80b6",
+  "theorems": [
+    "Hidden.lower_bound: with n=L=2m, K=2 and A=3, M=binom(2m,m), any randomized action-feedback tree law has expected regret at least min(T,sqrt(M*T))/128 on some fixed full-support joint type distribution.",
+    "Hidden.no_polynomial: for every C>0 and natural d, eventually in m every learner at horizon T=M violates C*m^d*sqrt(T) for some secret with fixed tilt 1/4."
+  ],
+  "scope": "General iid joint distributions across rounds, allowing dependence within a round. Not independent types or type feedback. A preprint, not a peer-reviewed acceptance.",
+  "lean_files": [
+    "lean/HiddenParity/Finite.lean",
+    "lean/HiddenParity/Game.lean",
+    "lean/HiddenParity/Observation.lean",
+    "lean/HiddenParity/Potential.lean",
+    "lean/HiddenParity/Adaptive.lean",
+    "lean/HiddenParity/Rate.lean",
+    "lean/HiddenParity.lean"
+  ],
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "theorem_count": 71,
+  "axioms_union": ["propext", "Classical.choice", "Quot.sound"],
+  "clean_project_build_exit": 0,
+  "verify_cmd": "(cd lean && lake exe cache get) && bash verification/replay.sh",
+  "cached_replay_exit": 0,
+  "checks": {
+    "feasible_threshold_cells": 1968,
+    "best_response_checks": 449892,
+    "strict_tie_comparisons": 1505128,
+    "full_observation_laws": 36966,
+    "paired_exact_bellman_cases": 25,
+    "additional_reduced_bellman_cases": 6
+  }
+}

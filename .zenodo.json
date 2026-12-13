@@ -1,0 +1,21 @@
+{
+  "title": "Hidden Parities in Multi-Follower Bayesian Stackelberg Games",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "We rule out uniform polynomial dependence on the game dimensions in square-root regret for action feedback in multi-follower Bayesian Stackelberg games with general joint type distributions, answering the question at the end of Section 5 of Personnat, Lin, Hossain and Parkes (ICLR 2026). With 2m followers and 2m leader actions, two types and three actions per follower, and known utilities, for each horizon and adaptive randomized learner a fixed full-support type law forces expected regret at least min(T, sqrt(MT))/128, where M is the central binomial coefficient. The result allows correlation within each round and does not address product type distributions.",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "Bayesian Stackelberg games",
+    "online learning",
+    "action feedback",
+    "regret lower bound",
+    "Lean 4"
+  ]
+}

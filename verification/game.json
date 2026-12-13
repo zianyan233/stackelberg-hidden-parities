@@ -1,0 +1,42 @@
+[
+  {
+    "action_profiles": 9,
+    "arms": 2,
+    "feasible_cells": 5,
+    "m": 1,
+    "observation_laws": 18,
+    "response_checks": 20,
+    "strict_tie_comparisons": 8,
+    "type_profiles": 4
+  },
+  {
+    "action_profiles": 81,
+    "arms": 6,
+    "feasible_cells": 33,
+    "m": 2,
+    "observation_laws": 198,
+    "response_checks": 528,
+    "strict_tie_comparisons": 544,
+    "type_profiles": 16
+  },
+  {
+    "action_profiles": 729,
+    "arms": 20,
+    "feasible_cells": 233,
+    "m": 3,
+    "observation_laws": 2520,
+    "response_checks": 14912,
+    "strict_tie_comparisons": 29504,
+    "type_profiles": 64
+  },
+  {
+    "action_profiles": 6561,
+    "arms": 70,
+    "feasible_cells": 1697,
+    "m": 4,
+    "observation_laws": 34230,
+    "response_checks": 434432,
+    "strict_tie_comparisons": 1475072,
+    "type_profiles": 256
+  }
+]

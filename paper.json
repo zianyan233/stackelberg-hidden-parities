@@ -1,0 +1,21 @@
+{
+  "title": "Hidden Parities in Multi-Follower Bayesian Stackelberg Games",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "https://orcid.org/0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-13",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "We rule out uniform polynomial dependence on the game dimensions in square-root regret for action feedback in multi-follower Bayesian Stackelberg games with general joint type distributions, answering the question at the end of Section 5 of Personnat, Lin, Hossain and Parkes (ICLR 2026). With 2m followers and 2m leader actions, two types and three actions per follower, and known utilities, for each horizon and adaptive randomized learner a fixed full-support type law forces expected regret at least min(T, sqrt(MT))/128, where M is the central binomial coefficient. The result allows correlation within each round and does not address product type distributions.",
+  "verification": "Lean 4.33.1 + Mathlib: six modules and 71 standard-only axiom probes. Exact game and Bellman checks and an independent finite-policy verification. The private-tape to finite-policy-law passage is proved in the manuscript.",
+  "aiDisclosure": "AI tools assisted mathematical exploration, writing, and Lean formalization and verification. This is an independent preprint, not a peer-reviewed conference publication.",
+  "sourceVenue": "ICLR 2026",
+  "sourceUrl": "https://proceedings.iclr.cc/paper_files/paper/2026/file/abec40b2dce2284c2376a411de44e8f8-Paper-Conference.pdf"
+}

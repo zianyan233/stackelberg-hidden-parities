@@ -1,0 +1,358 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}\usepackage{lmodern}
+\else
+  \usepackage{unicode-math}
+\fi
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{RGB}{19,70,96}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Hidden Parities in Multi-Follower Bayesian Stackelberg Games},
+  pdfauthor={Yuanhongde Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ }{\unskip\nobreak\hfill$\square$\par}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\reg}{\operatorname{Reg}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\arm}{\mathcal{J}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.08}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Hidden Parities in Multi-Follower\\[3pt] Bayesian Stackelberg Games\par}
+\vspace{10pt}
+{\large Yuanhongde Wang}\\[3pt]
+\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}
+\quad$\cdot$\quad Preprint, 13 December 2026
+\end{center}
+\begin{abstract}
+Can a leader learn from the joint actions of many followers with regret bounded
+by a polynomial in the game dimensions times the square root of the horizon?
+For general joint type distributions, the answer is no. With $2m$ followers,
+$2m$ leader actions, two types and three actions per follower, we prove
+a worst-case expected regret lower bound of
+$\min\{T,\sqrt{\binom{2m}{m}T}\}/128$ against every randomized learner.
+A commitment reveals at most $m$ bits. A hidden parity makes every observation
+on the wrong subset exactly uninformative, even though the leader sees each
+individual action. A likelihood potential gives the bound directly on adaptive
+decision trees. The construction and lower bound are formalized in Lean~4.
+\end{abstract}
+
+\section{The question and the result}
+
+Personnat, Lin, Hossain and Parkes~\cite{plhp} ask at the end of their
+Section~5 whether action feedback permits a regret guarantee of the form
+$\mathrm{poly}(n,K,L)\sqrt{T}$. Their two algorithms trade exponential dependence
+on the number $n$ of followers against exponential dependence on the number
+$L$ of leader actions. A computational obstruction to solving a known game
+does not settle their question: the learning algorithm may use unlimited time.
+
+We use their Section~2 model. All utilities are known and lie in $[0,1]$.
+At round $t$ the leader commits to a mixture $x_t$ on $L$ actions.
+An independent draw $\theta^t$ from a fixed unknown distribution $D$ assigns
+one of $K$ types to each follower. Types within a round may be correlated.
+Follower $i$ maximizes its own expected payoff, which depends on the leader
+action, its own action and $\theta_i^t$ only. Ties favor the leader.
+The leader observes the entire vector $a^t$ of follower actions, not the types.
+Write $U_D(x)$ for expected leader payoff after best response and
+$x_D^*$ for an optimal commitment. The criterion is
+\[
+  \E_D[\reg(T)]=\E_D\sum_{t=1}^T\bigl(U_D(x_D^*)-U_D(x_t)\bigr),
+\]
+where the outer expectation includes the learner's randomization.
+
+\begin{theorem}\label{thm:main}
+For every integer $m\ge1$ there are fixed utilities with $n=L=2m$, $K=2$ and
+$A=3$ follower actions, and an explicit family of full-support joint laws, such
+that for every $T\ge1$ and every randomized action-feedback learner, some
+single law $D$ in this family gives
+\[
+ \E_D[\reg(T)] \ \ge\ \frac{1}{128}\min\{T,\sqrt{MT}\},
+ \qquad M=\binom{2m}{m}.
+\]
+The learner may know the family and the horizon.
+\end{theorem}
+
+The dependence on the game dimensions is statistical, not computational.
+The instance uses no follower externalities and no hidden payoff table.
+The only hidden parameter needed at horizon $T=M$ is the identity of an
+$m$-subset. We do not assert this bound under independent types or type feedback.
+
+\newpage
+\section{A game that selects which bits are visible}
+
+Index both followers and leader actions by $I=\{1,\ldots,2m\}$.
+A follower's type is a bit. Its actions are silence $\bot$ and the reports
+$0,1$. Put $\tau=2/(2m+1)$. For leader action $\ell$ and type $b$, set
+\[
+ v_i(\ell,a,b)=
+ \begin{cases}
+ \tau & a=\bot,\\
+ 1 & a=b,\ \ell=i,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+For a joint report $a$, let $R(a)=\{i:a_i\ne\bot\}$ and $r=|R(a)|$.
+The leader's payoff is independent of its own realized action:
+\begin{equation}\label{eq:pay}
+ u(\ell,a)=
+ \begin{cases}
+ r/(4m) & r<m,\\
+ \bigl(3+(-1)^{\sum_{i\in R(a)}a_i}\bigr)/4 & r\ge m .
+ \end{cases}
+\end{equation}
+This defines the entire utility table, including profiles that are never
+played. The payoff on fewer than $m$ reports lies in $[0,1/4)$, and on
+at least $m$ reports it is $1/2$ or $1$.
+
+\begin{lemma}\label{lem:probe}
+For every mixed commitment $x$, the observed profile consists of the true
+bits on $E(x)=\{i:x_i\ge\tau\}$ and silence elsewhere. This response is
+uniquely optimal for the leader among all joint best responses.
+Moreover $|E(x)|\le m$, and every $m$-set occurs with a unique best action for each follower type.
+\end{lemma}
+\begin{proof}
+The expected payoffs of silence, truth and the wrong bit are respectively
+$\tau,x_i,0$. Since $(m+1)\tau>1$, the simplex constraint excludes more
+than $m$ active indices. At an equality $x_i=\tau$, truth and silence tie.
+Any joint best response other than the indicated one removes at least one
+report without adding any. With fewer than $m$ reports the leader payoff
+strictly increases in their number; at the transition to $m$ even the worse
+parity gives $1/2>1/4$. Hence every tie is resolved by reporting, for every
+realization of the remaining bits. This rule requires no coordination between
+followers. Uniform mass on an $m$-set gives $1/m>\tau$ on it and zero elsewhere.
+\end{proof}
+
+Write $\arm=\{j\subseteq I: |j|=m\}$.
+For $0<\gamma\le1/2$ and $j\in\arm$, use the distribution
+\begin{equation}\label{eq:law}
+ D_j(\theta)=2^{-2m}(1+\gamma\chi_j(\theta)),\qquad
+ \chi_j(\theta)=(-1)^{\sum_{i\in j}\theta_i},\qquad \theta\in\bits^{2m}.
+\end{equation}
+Let $D_0$ denote the uniform law, with $\E_0$ its expectation.
+Flipping one coordinate of $j$ reverses the sign and preserves $D_0$.
+Thus $\E_0\chi_j=0$, the law in \eqref{eq:law} has total mass one and
+each atom has positive probability. Also $\E_{D_j}\chi_j=\gamma$.
+For $m>1$ no individual marginal reveals which environment is in force.
+
+\begin{lemma}\label{lem:invisible}
+Write $V_E(\theta)$ for the full vector of true reports on $E$ and silence
+off $E$. For every $|E|\le m$ with $E\ne j$, its law is identical under
+$D_j$ and $D_0$. The optimal value under $D_j$ is $(3+\gamma)/4$; every
+commitment with $E(x)\ne j$ loses at least $\gamma/4$ in expectation.
+\end{lemma}
+\begin{proof}
+Some $i\in j$ lies outside $E$. Flipping $i$ fixes $V_E$ and cancels the
+perturbation in \eqref{eq:law} separately in every observation fiber.
+For $|E|=m$ and $E\ne j$, the reported parity is fair, giving value $3/4$.
+For $|E|<m$ the payoff is less than $1/4$. A commitment revealing $j$
+exists by Lemma~\ref{lem:probe} and earns $(3+\gamma)/4$ in expectation.
+\end{proof}
+
+\newpage
+\section{An adaptive lower bound}
+
+Each full probe is a noisy test of a single hypothesis. The lower-bound
+mechanism is that of a stochastic bandit with one exceptional arm
+\cite[Chapter~15]{ls}. We give a finite-tree proof, so no reduction needs to
+discard the extra bits in the observed profile.
+
+\paragraph{From commitments to finite trees.}
+Fix the learner's private random tape, independently of the type draws.
+Every past commitment can now be reconstructed recursively from the preceding
+observations. Its utility is determined by the observed actions, and any
+private action sampling can be included in the tape. Consequently a
+deterministic rule is a tree indexed by histories of joint action profiles.
+Replace each real mixture at a node by $E(x)$. By Lemmas~\ref{lem:probe}
+and~\ref{lem:invisible}, each node keeps exactly the same observation law
+and payoff. This is a substitution at each history, not a merging of nodes
+that chose the same set. We even allow the tree to choose any $|E|\le m$.
+For finite $T$ there are only finitely many resulting trees. Randomized
+learners therefore induce probability distributions on this finite set:
+the probability of a tree is the mass of all tapes that project to it.
+The projection is independent of $j$ because it is made on all histories
+before any type draws. Unreachable branches may be completed arbitrarily.
+
+\paragraph{Likelihood accounting.}
+For any function $f$ of the entire next observation,
+\begin{equation}\label{eq:lambda}
+ \E_{D_j}[f(V_E)]=\E_0[\lambda_j f(V_E)],\qquad
+ \lambda_j=1+\mathbf{1}_{E=j}\gamma\chi_j(\theta).
+\end{equation}
+On a hit the sign is observed. On a miss the multiplier is exactly one,
+by the fiber cancellation in Lemma~\ref{lem:invisible}. This identity also
+applies when $f$ is the cost of the subtree chosen after that observation.
+
+For $w>0$ put $g(w)=w-1-\log w$. We need three inequalities:
+\begin{align}
+ g(w)&\ge0,\qquad w+g(w)\ge 1/2,\label{eq:static}\\
+ \E_0[g(w\lambda_j)]&\le g(w)+2\gamma^2\mathbf{1}_{E=j}.\label{eq:dynamic}
+\end{align}
+Indeed, $\log z\le z-1$ yields the first bound and, applied to $2w$,
+gives $w+g(w)\ge\log 2\ge 1/2$. For $a\ge-1/2$ it also gives
+$\log(1+a)\ge a/(1+a)\ge a-2a^2$. Thus
+\[
+ g(w(1+a))\le g(w)+(w-1)a+2a^2.
+\]
+Substitute $a=\lambda_j-1$ and average. The linear term vanishes because
+$\E_0\chi_j=0$. This proves \eqref{eq:dynamic}. Since a probe hits at most
+one index, summation gives, for $G(w)=\sum_{j\in\arm}g(w_j)$,
+\begin{equation}\label{eq:budget}
+ \begin{aligned}
+ \frac{M-1}{2}&\le \sum_j w_j\mathbf{1}_{E\ne j}+G(w),\\
+ \E_0 G(w')&\le G(w)+2\gamma^2,\qquad w'_j=w_j\lambda_j.
+ \end{aligned}
+\end{equation}
+The first inequality counts at least $M-1$ terms using $w_j+g(w_j)\ge1/2$.
+The second charges information to just one index. Neither step assumes
+that the successive probes are independent.
+
+\paragraph{Example.}
+With $m=2$ there are six candidate pairs. Suppose the hidden pair is
+$\{1,2\}$. Probing $\{1,3\}$ returns two independent fair bits, as does probing
+$\{2,3\}$. The learner cannot join these reports across rounds: the bits
+are drawn afresh. Only the probe $\{1,2\}$ changes the chance of matching
+reports from $1/2$ to $(1+\gamma)/2$. The potential tracks the cost of
+locating that one experiment among all six.
+
+\newpage
+\section{Completing the proof}
+
+For a deterministic tree $P$ of depth $t$, let $C_j(P)$ be its expected
+number of misses under fresh draws from $D_j$. The expectation is over
+the types throughout the subtree. Write $P_a$ for the child following $a$.
+
+\begin{lemma}\label{lem:adaptive}
+For every such tree and all positive weights $w_j$,
+\[
+ t\,\frac{M-1}{2}\le \sum_j w_j C_j(P)+tG(w)+2\gamma^2t^2 .
+\]
+\end{lemma}
+\begin{proof}
+The claim is immediate at depth zero. Suppose it holds at depth $t$ and
+the root of a depth-$(t+1)$ tree makes probe $E$. By \eqref{eq:lambda},
+\[
+ \sum_j w_j C_j(P)
+ =\sum_j w_j\mathbf{1}_{E\ne j}
+ +\E_0\sum_j w'_j C_j(P_{V_E}).
+\]
+The equality uses the full observation at the root; each continuation
+is evaluated under its own $D_j$. Apply the induction hypothesis to
+$P_{V_E}$ at weights $w'$ (positive since $\gamma\le1/2$).
+Taking the null expectation and applying \eqref{eq:budget} yields
+\begin{align*}
+ (t+1)\frac{M-1}{2}
+ &\le \sum_j w_j C_j(P)+G(w)+t\E_0G(w')+2\gamma^2t^2\\
+ &\le \sum_j w_j C_j(P)+(t+1)G(w)+2\gamma^2(t+t^2).
+\end{align*}
+Since $t+t^2\le(t+1)^2$, this proves the induction step.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $w_j=1$ so $G(w)=0$. For $16\gamma^2 T\le M$ and $M\ge2$,
+Lemma~\ref{lem:adaptive} gives
+\[
+ \sum_j C_j(P)\ge T(M-1)/2-2\gamma^2 T^2
+ \ge MT/4-MT/8=MT/8.
+\]
+Each expected miss costs at least $\gamma/4$ by Lemma~\ref{lem:invisible}.
+Average over the learner's distribution on trees, then over a uniform $j$.
+Some fixed $j$ gives expected regret at least $\gamma T/32$.
+In particular $j$ is not chosen after seeing the learner's random tape.
+Now set $\gamma=\min\{T,\sqrt{MT}\}/(4T)$. This lies in $(0,1/4]$ and
+satisfies the budget condition, proving the claimed bound.
+\end{proof}
+
+\begin{corollary}\label{cor:poly}
+No uniform polynomial in $n,K,L$ times $\sqrt{T}$ bounds expected regret
+in the general action-feedback setting. The conclusion persists with
+any fixed additional power of $\log(2T)$ and with $A$ included in the polynomial.
+\end{corollary}
+\begin{proof}
+At $T=M$ the tilt is the fixed rational $1/4$. Dividing the regret bound
+by $\sqrt{T}$ leaves $\sqrt{M}/128$. The central binomial coefficient is
+the largest term in the expansion of $(1+1)^{2m}$, so
+$4^m/(2m+1)\le M\le4^m$. Hence $\sqrt M$ grows faster than any polynomial
+in $m$, whereas $\log(2M)=O(m)$. The game dimensions are
+$(n,K,L,A)=(2m,2,2m,3)$. This contradicts every proposed polynomial
+prefactor. More generally, for each $T\ge M$ the same lower bound on the
+worst-case ratio holds, allowing the tilt to depend on $T$.
+\end{proof}
+
+\newpage
+\section{Scope and verification}
+
+\paragraph{What the argument uses.}
+The distributions differ only in a high-order interaction. For $m\ge2$
+all marginals on fewer than $m$ indices are uniform; the informative
+correlation changes with the secret. Arbitrary within-round dependence
+is what permits this perturbation. Independent draws across rounds are
+used in the subtree recurrence. Seeing the full type vector would reveal
+the parity on every candidate set at once, so the lower bound does not
+apply to type feedback. The proof concerns the uniform worst-case regret
+question of~\cite[Section~5, p.~10]{plhp}; it does not claim a sharp exponent
+for the entire class or an instance-dependent lower bound for one law at
+every horizon.
+
+\paragraph{Formal verification.}
+The accompanying Lean~4 development uses Mathlib v4.33.1. The namespace
+is \code{Hidden}. The following list gives the mathematical interfaces;
+all expressions in the development use exact real or finite arithmetic.
+\begin{itemize}
+\item \code{Game}: \code{budget}, \code{active\_commit}, \code{view\_best}
+and \code{unique\_favorable} check the simplex and the response rule,
+including mixed commitments on threshold faces. The two pure payoff
+functions are defined on every possible input.
+\item \code{Finite} and \code{Observation}: \code{normalized},
+\code{off\_arm}, \code{observation}, \code{optimal}, \code{gap} and
+\code{compression} establish the laws, optimal benchmark, and preservation
+of expected regret from a deterministic commitment rule to a finite tree.
+\item \code{Potential} and \code{Adaptive}: \code{budget\_change},
+\code{weighted}, \code{aggregate} and \code{randomized} prove the
+adaptive bound including arbitrary probability weights on trees.
+\item \code{Rate}: \code{lower\_bound}, \code{diagonal} and
+\code{no\_polynomial} give the all-horizon result and the eventual strict
+violation of $C m^d\sqrt{T}$ at $T=M$ for every $C>0$ and integer $d\ge0$.
+\end{itemize}
+The formal randomization object is the induced finite law of trees.
+The private-tape interpretation and the absorption of logarithmic factors
+in Corollary~\ref{cor:poly} are explained in the text. No external bandit
+lower-bound theorem is assumed.
+
+\paragraph{Independent finite checks.}
+The script \code{game.py} constructs representative mixtures of every
+feasible below/equal/above-threshold cell for $m=1,2,3,4$. It enumerates
+all type profiles, compares all tied best replies, and checks full observation
+histograms under three rational tilts. The script \code{bellman.py}
+independently optimizes expected regret for a uniform secret in small cases.
+One recursion retains labelled posteriors and full reports. A second uses
+only the parity of a full probe and permutes posterior coordinates into
+sorted order. In the latter recursion smaller probes can be omitted:
+a full probe has higher immediate expected payoff, and the learner may
+ignore its signal instead of gathering uninformative smaller reports. The two give equal rational values on all 25 shared cases.
+For example, at $m=3$, $T=2$ and $\gamma=1/4$ both give $303/2560$.
+These finite tests are cross-checks, not the justification for unbounded $m$ or $T$.
+
+\begin{thebibliography}{9}
+\bibitem{plhp}
+G. Personnat, T. Lin, S. Hossain and D. C. Parkes.
+\href{https://proceedings.iclr.cc/paper_files/paper/2026/file/abec40b2dce2284c2376a411de44e8f8-Paper-Conference.pdf}{Learning to Play Multi-Follower Bayesian Stackelberg Games}.
+\textit{International Conference on Learning Representations}, 2026.
+Sections~2 and~5. \href{https://arxiv.org/abs/2510.01387}{arXiv:2510.01387}.
+\bibitem{ls}
+T. Lattimore and C. Szepesv\'ari.
+\href{https://www.cambridge.org/core/books/abs/bandit-algorithms/minimax-lower-bounds/0EC433A8377329905D1D01A30B9F7511}{\textit{Bandit Algorithms}}. Cambridge University Press, 2020, Chapter~15.
+\end{thebibliography}
+\end{document}

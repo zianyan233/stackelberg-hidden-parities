@@ -1,0 +1,288 @@
+[
+  {
+    "T": 1,
+    "arms": 2,
+    "bayes_regret": "1/16",
+    "direct_states": 1,
+    "gamma": "1/2",
+    "m": 1,
+    "reduced_states": 1
+  },
+  {
+    "T": 2,
+    "arms": 2,
+    "bayes_regret": "7/64",
+    "direct_states": 6,
+    "gamma": "1/2",
+    "m": 1,
+    "reduced_states": 3
+  },
+  {
+    "T": 3,
+    "arms": 2,
+    "bayes_regret": "39/256",
+    "direct_states": 21,
+    "gamma": "1/2",
+    "m": 1,
+    "reduced_states": 9
+  },
+  {
+    "T": 4,
+    "arms": 2,
+    "bayes_regret": "49/256",
+    "direct_states": 56,
+    "gamma": "1/2",
+    "m": 1,
+    "reduced_states": 19
+  },
+  {
+    "T": 1,
+    "arms": 2,
+    "bayes_regret": "1/32",
+    "calibrated": true,
+    "direct_states": 1,
+    "gamma": "1/4",
+    "m": 1,
+    "reduced_states": 1
+  },
+  {
+    "T": 2,
+    "arms": 2,
+    "bayes_regret": "15/256",
+    "calibrated": true,
+    "direct_states": 6,
+    "gamma": "1/4",
+    "m": 1,
+    "reduced_states": 3
+  },
+  {
+    "T": 3,
+    "arms": 2,
+    "bayes_regret": "175/2048",
+    "direct_states": 21,
+    "gamma": "1/4",
+    "m": 1,
+    "reduced_states": 9
+  },
+  {
+    "T": 4,
+    "arms": 2,
+    "bayes_regret": "227/2048",
+    "direct_states": 56,
+    "gamma": "1/4",
+    "m": 1,
+    "reduced_states": 19
+  },
+  {
+    "T": 1,
+    "arms": 2,
+    "bayes_regret": "1/64",
+    "direct_states": 1,
+    "gamma": "1/8",
+    "m": 1,
+    "reduced_states": 1
+  },
+  {
+    "T": 2,
+    "arms": 2,
+    "bayes_regret": "31/1024",
+    "direct_states": 6,
+    "gamma": "1/8",
+    "m": 1,
+    "reduced_states": 3
+  },
+  {
+    "T": 3,
+    "arms": 2,
+    "bayes_regret": "735/16384",
+    "direct_states": 21,
+    "gamma": "1/8",
+    "m": 1,
+    "reduced_states": 9
+  },
+  {
+    "T": 4,
+    "arms": 2,
+    "bayes_regret": "967/16384",
+    "direct_states": 56,
+    "gamma": "1/8",
+    "m": 1,
+    "reduced_states": 19
+  },
+  {
+    "T": 1,
+    "arms": 6,
+    "bayes_regret": "5/48",
+    "direct_states": 1,
+    "gamma": "1/2",
+    "m": 2,
+    "reduced_states": 1
+  },
+  {
+    "T": 2,
+    "arms": 6,
+    "bayes_regret": "13/64",
+    "direct_states": 15,
+    "gamma": "1/2",
+    "m": 2,
+    "reduced_states": 3
+  },
+  {
+    "T": 3,
+    "arms": 6,
+    "bayes_regret": "229/768",
+    "direct_states": 120,
+    "gamma": "1/2",
+    "m": 2,
+    "reduced_states": 9
+  },
+  {
+    "T": 4,
+    "arms": 6,
+    "bayes_regret": "599/1536",
+    "direct_states": 680,
+    "gamma": "1/2",
+    "m": 2,
+    "reduced_states": 23
+  },
+  {
+    "T": 1,
+    "arms": 6,
+    "bayes_regret": "5/96",
+    "calibrated": true,
+    "direct_states": 1,
+    "gamma": "1/4",
+    "m": 2,
+    "reduced_states": 1
+  },
+  {
+    "T": 2,
+    "arms": 6,
+    "bayes_regret": "79/768",
+    "calibrated": true,
+    "direct_states": 15,
+    "gamma": "1/4",
+    "m": 2,
+    "reduced_states": 3
+  },
+  {
+    "T": 3,
+    "arms": 6,
+    "bayes_regret": "313/2048",
+    "calibrated": true,
+    "direct_states": 120,
+    "gamma": "1/4",
+    "m": 2,
+    "reduced_states": 9
+  },
+  {
+    "T": 4,
+    "arms": 6,
+    "bayes_regret": "2483/12288",
+    "calibrated": true,
+    "direct_states": 680,
+    "gamma": "1/4",
+    "m": 2,
+    "reduced_states": 23
+  },
+  {
+    "T": 1,
+    "arms": 6,
+    "bayes_regret": "5/192",
+    "direct_states": 1,
+    "gamma": "1/8",
+    "m": 2,
+    "reduced_states": 1
+  },
+  {
+    "T": 2,
+    "arms": 6,
+    "bayes_regret": "53/1024",
+    "direct_states": 15,
+    "gamma": "1/8",
+    "m": 2,
+    "reduced_states": 3
+  },
+  {
+    "T": 3,
+    "arms": 6,
+    "bayes_regret": "3799/49152",
+    "direct_states": 120,
+    "gamma": "1/8",
+    "m": 2,
+    "reduced_states": 9
+  },
+  {
+    "T": 4,
+    "arms": 6,
+    "bayes_regret": "10091/98304",
+    "direct_states": 680,
+    "gamma": "1/8",
+    "m": 2,
+    "reduced_states": 23
+  },
+  {
+    "T": 2,
+    "arms": 20,
+    "bayes_regret": "303/2560",
+    "calibrated": true,
+    "direct_states": 44,
+    "gamma": "1/4",
+    "m": 3,
+    "reduced_states": 3
+  },
+  {
+    "T": 8,
+    "arms": 2,
+    "bayes_regret": "122538945/1073741824",
+    "calibrated": true,
+    "gamma": "1/8",
+    "m": 1,
+    "reduced_states": 170
+  },
+  {
+    "T": 18,
+    "arms": 2,
+    "bayes_regret": "44056237411617659354567/258486928873495606591488",
+    "calibrated": true,
+    "gamma": "1/12",
+    "m": 1,
+    "reduced_states": 3015
+  },
+  {
+    "T": 32,
+    "arms": 2,
+    "bayes_regret": "10364411409310172261237358539129925492549187013/45671926166590716193865151022383844364247891968",
+    "calibrated": true,
+    "gamma": "1/16",
+    "m": 1,
+    "reduced_states": 26248
+  },
+  {
+    "T": 6,
+    "arms": 6,
+    "bayes_regret": "234869/786432",
+    "calibrated": true,
+    "gamma": "1/4",
+    "m": 2,
+    "reduced_states": 126
+  },
+  {
+    "T": 10,
+    "arms": 20,
+    "bayes_regret": "12521978709/21474836480",
+    "calibrated": true,
+    "gamma": "1/4",
+    "m": 3,
+    "reduced_states": 2296
+  },
+  {
+    "T": 8,
+    "arms": 70,
+    "bayes_regret": "144107939/293601280",
+    "calibrated": true,
+    "gamma": "1/4",
+    "m": 4,
+    "reduced_states": 573
+  }
+]
