@@ -17,5 +17,7 @@
   "verification": "Lean 4.33.1 + Mathlib: six modules and 71 standard-only axiom probes. Exact game and Bellman checks and an independent finite-policy verification. The private-tape to finite-policy-law passage is proved in the manuscript.",
   "aiDisclosure": "AI tools assisted mathematical exploration, writing, and Lean formalization and verification. This is an independent preprint, not a peer-reviewed conference publication.",
   "sourceVenue": "ICLR 2026",
-  "sourceUrl": "https://proceedings.iclr.cc/paper_files/paper/2026/file/abec40b2dce2284c2376a411de44e8f8-Paper-Conference.pdf"
+  "sourceUrl": "https://proceedings.iclr.cc/paper_files/paper/2026/file/abec40b2dce2284c2376a411de44e8f8-Paper-Conference.pdf",
+  "doi": "10.5281/zenodo.25140879",
+  "zenodoDoi": "10.5281/zenodo.25140879"
 }

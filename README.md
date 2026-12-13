@@ -1,5 +1,6 @@
 # Hidden Parities in Multi-Follower Bayesian Stackelberg Games
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25140879.svg)](https://doi.org/10.5281/zenodo.25140879)
 [![Lean 4](https://img.shields.io/badge/Lean%204-v4.33.1-4B5563)](lean/lean-toolchain)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4B5563)](LICENSE)
 
